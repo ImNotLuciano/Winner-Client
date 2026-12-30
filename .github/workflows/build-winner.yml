@@ -19,11 +19,15 @@ jobs:
         with:
           arch: x64
       - uses: seanmiddleditch/gha-setup-ninja@v3
-      - name: MinGW ld.exe (embeds assets into the DLL)
-        uses: egor-tensin/setup-mingw@v2
-        with:
-          platform: x64
-      - run: where.exe ld.exe
+      - name: MinGW ld.exe (already on the runner, embeds assets)
+        shell: pwsh
+        run: |
+          $candidates = @('C:\msys64\mingw64\bin','C:\mingw64\bin','C:\Program Files\mingw-w64\x86_64-8.1.0-posix-seh-rt_v6-rev0\mingw64\bin')
+          $found = $candidates | Where-Object { Test-Path (Join-Path $_ 'ld.exe') } | Select-Object -First 1
+          if (-not $found) { choco install mingw -y --no-progress; $found = 'C:\ProgramData\chocolatey\lib\mingw\tools\install\mingw64\bin' }
+          Write-Host "Using ld.exe from $found"
+          $found | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & (Join-Path $found 'ld.exe') --version
       - name: Configure (MSVC cl.exe + Ninja, Release)
         run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=cl.exe -DCMAKE_CXX_COMPILER=cl.exe
       - name: Build Winner.dll
