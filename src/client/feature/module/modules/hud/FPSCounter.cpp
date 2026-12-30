@@ -6,6 +6,7 @@ FPSCounter::FPSCounter()
     : TextModule("FPS", LocalizeString::get("client.textmodule.fpsCounter.name"),
                  LocalizeString::get("client.textmodule.fpsCounter.desc"), HUD) {
     this->prefix = TextValue(L"FPS: ");
+    setEnabled(true);
 }
 
 std::wstringstream FPSCounter::text(bool isDefault, bool inEditor) {
