@@ -1,0 +1,45 @@
+name: Build Winner CLIENT
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode embedded assets (PNGs are stored as base64 text)
+        shell: pwsh
+        run: |
+          Get-ChildItem assets-b64 -Filter *.b64 | ForEach-Object {
+            $out = Join-Path assets ($_.Name -replace '\.b64$','')
+            [IO.File]::WriteAllBytes($out, [Convert]::FromBase64String((Get-Content $_.FullName -Raw)))
+          }
+          Get-ChildItem assets
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - uses: seanmiddleditch/gha-setup-ninja@v3
+      - name: MinGW ld.exe (embeds assets into the DLL)
+        uses: egor-tensin/setup-mingw@v2
+        with:
+          platform: x64
+      - run: where.exe ld.exe
+      - name: Configure (MSVC cl.exe + Ninja, Release)
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=cl.exe -DCMAKE_CXX_COMPILER=cl.exe
+      - name: Build Winner.dll
+        run: cmake --build build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Winner-DLL
+          path: |
+            build/Winner.dll
+            build/Winner.pdb
+          if-no-files-found: error
+      - name: Publish nightly release (launcher downloads from here)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nightly
+          name: Winner. Client nightly
+          prerelease: true
+          files: build/Winner.dll
