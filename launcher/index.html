@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Winner. Client</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<aside class="rail">
+  <img id="logo" alt="Winner." />
+  <span class="divider"></span>
+  <nav id="servers"></nav>
+</aside>
+<main>
+  <header>
+    <nav class="tabs">
+      <button class="active" data-view="home">Home</button>
+      <button data-view="versions">Versions</button>
+      <button data-view="library">Library</button>
+    </nav>
+    <div class="account"><span class="dot"></span> Luciano</div>
+  </header>
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <img id="hero-logo" alt="" />
+      <h1>Winner<span class="gold">.</span></h1>
+      <p class="sub">Minecraft Bedrock client for Windows</p>
+      <div class="launch-row">
+        <button id="launch">Launch</button>
+        <select id="version" aria-label="Minecraft version"><option>Latest installed</option></select>
+      </div>
+      <p id="status" class="status">Ready. Launch starts Minecraft and loads Winner. into it.</p>
+      <div class="progress"><div id="bar"></div></div>
+    </div>
+  </section>
+  <section id="view-versions" class="view">
+    <h2>Versions</h2>
+    <div class="card"><strong>Winner. Client</strong>
+      <p>Uses the Minecraft Bedrock version installed on this PC. The client DLL updates itself from the Winner-Client nightly release on every launch.</p>
+      <p class="status">DLL: checked on launch</p></div>
+  </section>
+  <section id="view-library" class="view">
+    <h2>Library</h2>
+    <div class="card"><strong>Modules</strong>
+      <p>Modules live inside Minecraft. After launching, press the menu key in game to open the Winner. module menu and edit your HUD there.</p></div>
+  </section>
+</main>
+<script src="assets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

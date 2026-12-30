@@ -1,0 +1,54 @@
+{
+  "author": "Luciano",
+  "build": {
+    "appId": "com.winner.client",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "from": "build/injector.exe",
+        "to": "injector.exe"
+      }
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "app.js",
+      "assets.js",
+      "package.json"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Winner-Client-Setup-${version}.exe",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false,
+      "perMachine": false,
+      "shortcutName": "Winner. Client"
+    },
+    "productName": "Winner. Client",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    }
+  },
+  "description": "Winner. Client launcher for Minecraft Bedrock (Windows)",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "GPL-3.0",
+  "main": "main.js",
+  "name": "winner-client-launcher",
+  "scripts": {
+    "build:injector": "cl /nologo /EHsc /O2 /Fe:build\\injector.exe injector\\injector.cpp",
+    "dist": "electron-builder --win nsis",
+    "pack": "electron-builder --win --dir",
+    "start": "electron ."
+  },
+  "version": "0.2.0"
+}
